@@ -121,7 +121,7 @@ export class PatchGL extends BaseGLGlyph {
     // Fill pass
     if (main_gl._triangle_count > 0 && main_gl._elements != null) {
       const fill_visuals = this.glyph.visuals.fill
-      if (fill_visuals.doit) {
+      if (fill_visuals.doit || this._have_hatch) {
         if (this._have_hatch) {
           this.regl_wrapper.polygon_hatch()({
             scissor: this.regl_wrapper.scissor,

@@ -150,7 +150,7 @@ export class PatchesGL extends BaseGLGlyph {
 
     // Fill pass - draw each polygon separately to respect selection indices
     const fill_visuals = this.glyph.visuals.fill
-    if (fill_visuals.doit && main_gl._elements != null && main_gl._total_element_count > 0) {
+    if ((fill_visuals.doit || this._have_hatch) && main_gl._elements != null && main_gl._total_element_count > 0) {
       for (const i of indices) {
         if (i >= poly_data.fill_element_counts.length) {
           continue

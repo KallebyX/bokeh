@@ -96,6 +96,31 @@ describe("Patches glyph", () => {
     await display(row([p0, p1, p2]))
   })
 
+  it("should support hatch patterns without fill", async () => {
+    function make_plot(output_backend: OutputBackend) {
+      const p = fig([300, 300], {output_backend, title: output_backend})
+
+      p.patches({
+        xs: [[1, 3, 4, 2], [5, 7, 8, 6], [1, 4, 3, 0.5]],
+        ys: [[1, 0.5, 3, 3.5], [1, 0.5, 3, 3.5], [5, 5, 7, 7]],
+        fill_color: null,
+        line_color: ["darkgreen", "darkred", "darkblue"],
+        line_width: 2,
+        hatch_pattern: ["/", "@", "+"],
+        hatch_color: ["darkgreen", "darkred", "darkblue"],
+        hatch_alpha: 0.8,
+      })
+
+      return p
+    }
+
+    const p0 = make_plot("canvas")
+    const p1 = make_plot("svg")
+    const p2 = make_plot("webgl")
+
+    await display(row([p0, p1, p2]))
+  })
+
   it("should support disjoint parts via NaN separator", async () => {
     function make_plot(output_backend: OutputBackend) {
       const p = fig([300, 300], {output_backend, title: output_backend})
